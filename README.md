@@ -75,7 +75,7 @@ phonemes), full number-to-words conversion.
 ```bash
 pip install -r requirements-dev.txt   # Piper itself is not needed for the unit tests
 pytest                                # cleaning rules (golden cases in tests/cases), chunking, scan, config
-scripts/smoke.sh                      # end-to-end through Docker Compose, checks the MP3s
+tests/smoke/smoke.sh                    # end-to-end through Docker Compose, checks the MP3s
 ```
 
 ## Licensing

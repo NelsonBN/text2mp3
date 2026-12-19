@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # End-to-end smoke test: builds the image, converts fixtures, checks the MP3s.
-# Usage: scripts/smoke.sh   (needs only Docker; works from any directory)
+# Usage: tests/smoke/smoke.sh   (needs only Docker; works from any directory)
 set -euo pipefail
-cd "$(dirname "$0")/.."
+cd "$(dirname "$0")/../.."
 export MSYS_NO_PATHCONV=1   # Git Bash on Windows would otherwise rewrite /data/... paths
 
 WORK=".output/smoke"
