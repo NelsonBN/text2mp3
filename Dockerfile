@@ -24,7 +24,7 @@ RUN --mount=type=cache,target=/root/.cache/pip pip install -r requirements.txt
 
 # 2) Voices + model cards (network only at build time)
 ARG VOICES="pt_PT-tugão-medium pt_BR-faber-medium en_GB-alan-medium"
-COPY docker/fetch_voices.py /tmp/fetch_voices.py
+COPY src/tools/fetch_voices.py /tmp/fetch_voices.py
 RUN python /tmp/fetch_voices.py /opt/voices ${VOICES} \
     && rm /tmp/fetch_voices.py
 
