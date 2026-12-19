@@ -1,0 +1,12 @@
+# Local input/output folders (ignore everything inside)
+.input/
+.output/
+
+# Local configuration
+.env
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/

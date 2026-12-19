@@ -1,0 +1,28 @@
+services:
+  text2mp3:
+    build: .
+    image: text2mp3:local
+    user: "${PUID:-1000}:${PGID:-1000}"
+    restart: "no"
+    volumes:
+      # Host paths come from .env; inside the container they are always /data/in and /data/out.
+      - "${INPUT_DIR:?Set INPUT_DIR in .env}:/data/in:ro"
+      - "${OUTPUT_DIR:?Set OUTPUT_DIR in .env}:/data/out"
+    # Explicit mapping on purpose: `env_file: .env` would leak the host paths into the container.
+    environment:
+      INPUT_EXTENSION: "${INPUT_EXTENSION:-.md}"
+      RECURSIVE: "${RECURSIVE:-false}"
+      LANGUAGE: "${LANGUAGE:-pt-PT}"
+      VOICE: "${VOICE:-}"
+      SPEED: "${SPEED:-1.0}"
+      CODE_BLOCK_MODE: "${CODE_BLOCK_MODE:-marker}"
+      TABLE_MODE: "${TABLE_MODE:-rows}"
+      MP3_BITRATE: "${MP3_BITRATE:-64k}"
+      SILENCE_SENTENCE: "${SILENCE_SENTENCE:-0.25}"
+      SILENCE_PARAGRAPH: "${SILENCE_PARAGRAPH:-0.6}"
+      SILENCE_HEADING: "${SILENCE_HEADING:-0.8}"
+      FORCE: "${FORCE:-false}"
+      THREADS: "${THREADS:-0}"
+    # Optional resource limits:
+    # cpus: 4
+    # mem_limit: 2g

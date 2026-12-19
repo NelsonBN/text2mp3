@@ -1,0 +1,9 @@
+.git
+.input
+.output
+.env
+tests
+scripts
+__pycache__
+*.pyc
+.pytest_cache

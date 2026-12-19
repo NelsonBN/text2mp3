@@ -1,0 +1,4 @@
+[h1] Título Principal.
+[para] Um parágrafo com negrito, itálico e riscado.
+[heading] Secção.
+[para] Outro parágrafo com quebra de linha.

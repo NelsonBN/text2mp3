@@ -1,0 +1,4 @@
+Texto simples em português,
+com linhas partidas.
+
+Segundo parágrafo.

@@ -1,0 +1,5 @@
+[para] Uma citação importante.
+[rule]
+[para] Texto em HTML
+[para] Texto com nota e emoji e seta para fim.
+[para] Lançamento versão 2 ponto 10 ponto 3 e o ficheiro README ponto md; ver por exemplo isto.
