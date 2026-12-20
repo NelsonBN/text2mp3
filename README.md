@@ -46,7 +46,7 @@ Notes:
 - Files are skipped when their MP3 is newer than the source. Changing voice, speed or other
   settings needs `FORCE=true`.
 - Hidden files and folders (starting with `.`) and symlinks are ignored.
-- Mispronounced words: add `word<TAB>respelling` lines to `data/pronunciations.tsv` and rebuild.
+- Mispronounced words: add `word<TAB>respelling` lines to `src/data/pronunciations.tsv` and rebuild.
 - Local use without Docker: `python -m text2mp3 --help` (flags override env vars; needs `ffmpeg`,
   the requirements, and `VOICES_DIR` pointing at the voices).
 

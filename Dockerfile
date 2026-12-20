@@ -12,7 +12,7 @@ ENV PYTHONUTF8=1 \
     IN_DIR=/data/in \
     OUT_DIR=/data/out \
     VOICES_DIR=/opt/voices \
-    PRONUNCIATIONS=/app/data/pronunciations.tsv
+    PRONUNCIATIONS=/app/src/data/pronunciations.tsv
 
 COPY --from=ffmpeg /ffmpeg /usr/local/bin/
 
@@ -30,7 +30,6 @@ RUN python /tmp/fetch_voices.py /opt/voices ${VOICES} \
 
 # 3) Application code (changes often, tiny layer)
 COPY src ./src
-COPY data ./data
 
 RUN mkdir -p /data/in /data/out && chmod 777 /data/out
 USER 1000:1000
