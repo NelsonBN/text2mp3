@@ -32,7 +32,7 @@ On Windows use forward slashes (`C:/Users/you/notes`).
 | `INPUT_EXTENSION` | `.md` | Extension to convert, case-insensitive. Not `.md`/`.markdown` means plain text (no Markdown parsing) |
 | `RECURSIVE` | `false` | Include subfolders; the output mirrors the folder structure |
 | `LANGUAGE` | `pt-PT` | `pt-PT`, `pt-BR`, `en` or `auto` (pt vs en per document). Front matter `lang:` overrides per file |
-| `VOICE` | per language | Piper voice name, e.g. `pt_BR-faber-medium` |
+| `VOICE` | per language | Piper voice name. In the image: `pt_PT-tugão-medium` (Portugal), `pt_BR-faber-medium` (Brazil), `en_GB-alan-medium` (English) |
 | `SPEED` | `1.0` | Speaking speed |
 | `CODE_BLOCK_MODE` | `marker` | `marker` says "code block omitted", `skip` says nothing |
 | `TABLE_MODE` | `rows` | `rows` reads row by row, `skip` omits tables |
@@ -45,6 +45,9 @@ On Windows use forward slashes (`C:/Users/you/notes`).
 Notes:
 - Files are skipped when their MP3 is newer than the source. Changing voice, speed or other
   settings needs `FORCE=true`.
+- `VOICES` (plural, optional) is a build-time setting: the voices baked into the image, passed by
+  `docker-compose.yml` as a build arg (default: the three voices above). After changing it, rebuild with
+  `docker compose run --build --rm text2mp3`.
 - Hidden files and folders (starting with `.`) and symlinks are ignored.
 - Mispronounced words: add `word<TAB>respelling` lines to `src/data/pronunciations.tsv` and rebuild.
 - Local use without Docker: `python -m text2mp3 --help` (flags override env vars; needs `ffmpeg`,

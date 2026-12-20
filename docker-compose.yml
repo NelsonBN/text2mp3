@@ -1,6 +1,11 @@
 services:
   text2mp3:
-    build: .
+    build:
+      context: .
+      dockerfile: src/Dockerfile
+      args:
+        # Voices baked into the image at build time (space separated)
+        VOICES: "${VOICES:-pt_PT-tugão-medium pt_BR-faber-medium en_GB-alan-medium}"
     image: text2mp3:local
     user: "${PUID:-1000}:${PGID:-1000}"
     restart: "no"

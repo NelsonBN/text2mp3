@@ -48,7 +48,7 @@ OPTIONS = [
     ("extension", "INPUT_EXTENSION", "extension to convert (default .md)"),
     ("recursive", "RECURSIVE", "true|false"),
     ("language", "LANGUAGE", "pt-PT|pt-BR|en|auto"),
-    ("voice", "VOICE", "Piper voice name"),
+    ("voice", "VOICE", "Piper voice: pt_PT-tugão-medium (Portugal), pt_BR-faber-medium (Brazil), en_GB-alan-medium (English)"),
     ("speed", "SPEED", "1.0 = normal"),
     ("code-block-mode", "CODE_BLOCK_MODE", "marker|skip"),
     ("table-mode", "TABLE_MODE", "rows|skip"),
